@@ -1,0 +1,11 @@
+# Ignore downloaded repositories and tools
+repos/
+tools/
+
+# Temporary / OS files
+*.zip
+*.tar.gz
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

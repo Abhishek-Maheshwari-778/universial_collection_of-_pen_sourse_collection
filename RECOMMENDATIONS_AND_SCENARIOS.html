@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal Open-Source Vault - Practical Guide & Recommendations</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --surface: #111827;
+    --card: #1f2937;
+    --card-hover: #283548;
+    --border: #374151;
+    --primary: #3b82f6;
+    --primary-light: #60a5fa;
+    --accent: #10b981;
+    --purple: #8b5cf6;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --text: #f9fafb;
+    --text-muted: #9ca3af;
+    --code-bg: #030712;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+    border: 1px solid #2563eb;
+    border-radius: 16px;
+    padding: 36px 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  }
+  header h1 {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  header p.subtitle {
+    font-size: 1.1rem;
+    color: #93c5fd;
+    max-width: 800px;
+    margin-bottom: 20px;
+  }
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge-blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid #3b82f6; }
+  .badge-green { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+  .badge-purple { background: rgba(139, 92, 246, 0.2); color: #a78bfa; border: 1px solid #8b5cf6; }
+  .badge-amber { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+
+  /* Navigation Pills */
+  .nav-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.9);
+    padding: 10px 0;
+    backdrop-filter: blur(10px);
+  }
+  .nav-btn {
+    background: var(--card);
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Section Styling */
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 36px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  }
+  .section-card h2 {
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-card p.desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+  }
+
+  /* Grid of Scenarios */
+  .scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+  }
+  .scenario-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .scenario-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-light);
+  }
+  .scenario-card h3 {
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scenario-tag {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .tag-shop { background: #064e3b; color: #6ee7b7; }
+  .tag-game { background: #4c1d95; color: #c4b5fd; }
+  .tag-ai { background: #78350f; color: #fde68a; }
+  .tag-mobile { background: #1e3a8a; color: #93c5fd; }
+  .tag-cad { background: #831843; color: #fbcfe8; }
+  .tag-os { background: #374151; color: #e5e7eb; }
+
+  .scenario-desc {
+    font-size: 0.9rem;
+    color: #d1d5db;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .scenario-repos {
+    background: var(--code-bg);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+  }
+  .scenario-repos strong {
+    color: var(--primary-light);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .scenario-repos ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .scenario-repos li {
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .repo-link {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .repo-link:hover { text-decoration: underline; }
+  .mode-pill {
+    font-size: 0.75rem;
+    color: #10b981;
+    font-weight: 600;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.92rem;
+  }
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #1e293b;
+    color: #94a3b8;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  tr:hover { background: rgba(255, 255, 255, 0.02); }
+  .badge-status {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-offline { background: #064e3b; color: #34d399; }
+  .badge-lan { background: #1e3a8a; color: #60a5fa; }
+  .badge-net { background: #78350f; color: #fbbf24; }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <header>
+    <h1>🌐 Universal Open-Source Collection</h1>
+    <p class="subtitle">Complete Practical Scenarios, Sub-Category Classification, and Personal Recommendations for your 426 offline-saved repositories.</p>
+    <div class="header-badges">
+      <span class="badge badge-green">✔ 426 Repositories Ready on Disk</span>
+      <span class="badge badge-blue">📁 100% Submodule-Free Code</span>
+      <span class="badge badge-purple">🛠️ 8 Real-World Categories</span>
+      <span class="badge badge-amber">💬 8 ChatGPT Research Archives</span>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="#chat-archives" class="nav-btn">💬 Chat Archives (8)</a>
+    <a href="#scenarios" class="nav-btn">🎯 Real-World Scenarios</a>
+    <a href="#personal-recommendations" class="nav-btn">⭐ Personal Recommendations</a>
+    <a href="#sub-categories" class="nav-btn">📂 Sub-Category Breakdown</a>
+    <a href="#skipped" class="nav-btn">🚫 Skipped Repos Explained</a>
+    <a href="README.md" class="nav-btn">📄 Master README.md</a>
+  </nav>
+
+  <!-- SECTION 0: CHAT ARCHIVES (NEW FOLDER INDEX INTEGRATION) -->
+  <section class="section-card" id="chat-archives">
+    <h2>💬 Downloaded ChatGPT Research Conversations (8 Complete Archives)</h2>
+    <p class="desc">Original ChatGPT shared sessions with complete context, query analysis, verified GitHub links, and code blocks archived locally in HTML, Markdown, and JSON:</p>
+
+    <!-- Combined Banner -->
+    <div style="background: linear-gradient(135deg, #1e3a8a, #0369a1); padding: 18px 24px; border-radius: 12px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; border: 1px solid #38bdf8;">
+      <div>
+        <strong style="font-size:1.15rem; color:#fff;">📚 All 8 Chats in One Unified File</strong><br>
+        <span style="font-size:0.92rem; color:#bae6fd;">Explore the unified master research transcript with full table of contents & search.</span>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="New%20folder/ALL_CHATS_COMBINED.md" class="nav-btn" style="background:#fff; color:#0f172a; padding:10px 18px; font-weight:700; border-radius:8px; text-decoration:none;">Open Combined MD</a>
+        <a href="New%20folder/index.html" class="nav-btn" style="background:rgba(255,255,255,0.2); color:#fff; padding:10px 18px; font-weight:600; border-radius:8px; text-decoration:none; border:1px solid rgba(255,255,255,0.4);">Standalone Chat Index</a>
+      </div>
+    </div>
+
+    <!-- 8 Chat Cards Grid -->
+    <div class="scenarios-grid">
+
+      <div class="scenario-card">
+        <div>
+          <div class="card-tag tag-offline">🎮 Chat 01 • Games</div>
+          <h3>1. Find Offline Game APKs</h3>
+          <p class="summary" style="margin-top:6px; font-style:italic; color:#93c5fd;">"Give me GitHub repo or store where mode apk of games.. offline games exist"</p>
+          <p class="details" style="margin-top:8px;">Curated repository lists of offline Android games, modded games, and F-Droid alternative stores.</p>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="New%20folder/01_Find%20Offline%20Game%20APKs.html" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; background:var(--primary); color:#fff;">Open HTML</a>
+          <a href="New%20folder/01_Find%20Offline%20Game%20APKs.md" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">Markdown</a>
+          <a href="New%20folder/01_Find%20Offline%20Game%20APKs.json" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">JSON</a>
+          <a href="https://chatgpt.com/share/6b09865d-eea4-83ec-b496-485d9d83732c" target="_blank" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; border-color:#60a5fa; color:#60a5fa;">ChatGPT ↗</a>
+        </div>
+      </div>
+
+      <div class="scenario-card">
+        <div>
+          <div class="card-tag tag-offline">🧠 Chat 02 • Local AI</div>
+          <h3>2. Find Offline AI Tools</h3>
+          <p class="summary" style="margin-top:6px; font-style:italic; color:#93c5fd;">"Find repo and open ai offline that runs on Ryzen 3 2 core 2 threats 6gb ram laptops..."</p>
+          <p class="details" style="margin-top:8px;">Lightweight offline AI inference, STT/TTS (Whisper, Piper), computer vision, and CPU-friendly LLMs.</p>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="New%20folder/02_Find%20Offline%20AI%20Tools.html" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; background:var(--primary); color:#fff;">Open HTML</a>
+          <a href="New%20folder/02_Find%20Offline%20AI%20Tools.md" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">Markdown</a>
+          <a href="New%20folder/02_Find%20Offline%20AI%20Tools.json" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">JSON</a>
+          <a href="https://chatgpt.com/share/6b0986ae-9120-83e8-8281-dbb37ed57fad" target="_blank" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; border-color:#60a5fa; color:#60a5fa;">ChatGPT ↗</a>
+        </div>
+      </div>
+
+      <div class="scenario-card">
+        <div>
+          <div class="card-tag tag-code">🤖 Chat 03 • AI Frameworks</div>
+          <h3>3. AI Repository Directory</h3>
+          <p class="summary" style="margin-top:6px; font-style:italic; color:#93c5fd;">"Repojeteory that are have llms, and methods to run llms , agents ai agents local offline..."</p>
+          <p class="details" style="margin-top:8px;">Deep collection of AI frameworks, autonomous agents, RAG pipelines, and local LLM runtime architectures.</p>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="New%20folder/03_AI%20Repository%20Directory.html" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; background:var(--primary); color:#fff;">Open HTML</a>
+          <a href="New%20folder/03_AI%20Repository%20Directory.md" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">Markdown</a>
+          <a href="New%20folder/03_AI%20Repository%20Directory.json" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">JSON</a>
+          <a href="https://chatgpt.com/share/6b0986e8-017c-83ee-be32-80d5d9386a55" target="_blank" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; border-color:#60a5fa; color:#60a5fa;">ChatGPT ↗</a>
+        </div>
+      </div>
+
+      <div class="scenario-card">
+        <div>
+          <div class="card-tag tag-offline">📱 Chat 04 • Android Apps</div>
+          <h3>4. Open Source Android Repos</h3>
+          <p class="summary" style="margin-top:6px; font-style:italic; color:#93c5fd;">"Find open source android app codes repo... Or any sourse code that runs"</p>
+          <p class="details" style="margin-top:8px;">Native Android open-source applications, privacy utilities, media players, and productivity suites.</p>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="New%20folder/04_Find%20Open%20Source%20Android%20Repos.html" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; background:var(--primary); color:#fff;">Open HTML</a>
+          <a href="New%20folder/04_Find%20Open%20Source%20Android%20Repos.md" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">Markdown</a>
+          <a href="New%20folder/04_Find%20Open%20Source%20Android%20Repos.json" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">JSON</a>
+          <a href="https://chatgpt.com/share/6b098714-a258-83ec-8ba7-7a91ec49e881" target="_blank" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; border-color:#60a5fa; color:#60a5fa;">ChatGPT ↗</a>
+        </div>
+      </div>
+
+      <div class="scenario-card">
+        <div>
+          <div class="card-tag tag-offline">🕹️ Chat 05 • Game Development</div>
+          <h3>5. Find Open Source Games</h3>
+          <p class="summary" style="margin-top:6px; font-style:italic; color:#93c5fd;">"Find open source javascript game codes repo... Or any games sourse code..."</p>
+          <p class="details" style="margin-top:8px;">JavaScript, WebGL, 3D and 2D canvas games, arcade classics, and open-source game engines.</p>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="New%20folder/05_Find%20Open%20Source%20Games.html" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; background:var(--primary); color:#fff;">Open HTML</a>
+          <a href="New%20folder/05_Find%20Open%20Source%20Games.md" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">Markdown</a>
+          <a href="New%20folder/05_Find%20Open%20Source%20Games.json" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">JSON</a>
+          <a href="https://chatgpt.com/share/6b098735-0928-83e8-8bd6-53b297d6f44c" target="_blank" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; border-color:#60a5fa; color:#60a5fa;">ChatGPT ↗</a>
+        </div>
+      </div>
+
+      <div class="scenario-card">
+        <div>
+          <div class="card-tag tag-lan">🦾 Chat 06 • Robotics & CAD</div>
+          <h3>6. Robotics & Hardware Platforms</h3>
+          <p class="summary" style="margin-top:6px; font-style:italic; color:#93c5fd;">"Find open source javascript website or windows software like Thinkercad or..."</p>
+          <p class="details" style="margin-top:8px;">3D CAD modeling, electronics simulation (Fritzing, SimulIDE), ROS2, and microcontroller firmware.</p>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="New%20folder/06_Open%20Source%20Robotics%20Platforms.html" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; background:var(--primary); color:#fff;">Open HTML</a>
+          <a href="New%20folder/06_Open%20Source%20Robotics%20Platforms.md" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">Markdown</a>
+          <a href="New%20folder/06_Open%20Source%20Robotics%20Platforms.json" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">JSON</a>
+          <a href="https://chatgpt.com/share/6b098752-d12c-83ee-b177-1d0b9ab5e615" target="_blank" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; border-color:#60a5fa; color:#60a5fa;">ChatGPT ↗</a>
+        </div>
+      </div>
+
+      <div class="scenario-card">
+        <div>
+          <div class="card-tag tag-lan">🌐 Chat 07 • Web Apps & Business</div>
+          <h3>7. Open Source Web Apps</h3>
+          <p class="summary" style="margin-top:6px; font-style:italic; color:#93c5fd;">"Find open source javascript software or gui codes repo... Or any apps software..."</p>
+          <p class="details" style="margin-top:8px;">POS billing systems, ERP, CRM, digital whiteboards (Excalidraw), note wikis, and cloud storage.</p>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="New%20folder/07_Open%20Source%20Web%20Apps%20ઉપલ.html" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; background:var(--primary); color:#fff;">Open HTML</a>
+          <a href="New%20folder/07_Open%20Source%20Web%20Apps%20ઉપલ.md" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">Markdown</a>
+          <a href="New%20folder/07_Open%20Source%20Web%20Apps%20ઉપલ.json" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">JSON</a>
+          <a href="https://chatgpt.com/share/6b09876e-0150-83ee-b028-15ca9e1b25df" target="_blank" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; border-color:#60a5fa; color:#60a5fa;">ChatGPT ↗</a>
+        </div>
+      </div>
+
+      <div class="scenario-card">
+        <div>
+          <div class="card-tag tag-code">💻 Chat 08 • Operating Systems</div>
+          <h3>8. Open Source OS Repositories</h3>
+          <p class="summary" style="margin-top:6px; font-style:italic; color:#93c5fd;">"Find open source os codes repo... Or any os that runs on Arduino UNO, ESP 32..."</p>
+          <p class="details" style="margin-top:8px;">Real-Time Operating Systems (RTOS), embedded kernels (FreeRTOS, RIOT, Zephyr), and e-paper OS.</p>
+        </div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="New%20folder/08_Open%20Source%20OS%20Repositories.html" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; background:var(--primary); color:#fff;">Open HTML</a>
+          <a href="New%20folder/08_Open%20Source%20OS%20Repositories.md" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">Markdown</a>
+          <a href="New%20folder/08_Open%20Source%20OS%20Repositories.json" class="nav-btn" style="padding:6px 12px; font-size:0.8rem;">JSON</a>
+          <a href="https://chatgpt.com/share/6b098791-1864-83e8-a362-34158276a400" target="_blank" class="nav-btn" style="padding:6px 12px; font-size:0.8rem; border-color:#60a5fa; color:#60a5fa;">ChatGPT ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 1: REAL-WORLD SCENARIOS -->
+  <section class="section-card" id="scenarios">
+    <h2>🎯 Real-World Scenarios: ChatGPT Ki Conversations Me Kis Repo Ko Kaha Use Karna Bataya Hai</h2>
+    <p class="desc">ChatGPT ki research chats me har ek category ke liye specific practical use-cases discuss huye the. Yahan unka ready-to-use breakdown hai:</p>
+
+    <div class="scenarios-grid">
+      
+      <!-- Scenario 1: Shop & Business -->
+      <div class="scenario-card">
+        <span class="scenario-tag tag-shop">Dukaan & Business Owners</span>
+        <h3>🛍️ Shop Billing, POS & Inventory</h3>
+        <p class="scenario-desc">Normal retail shop, grocery store ya jewellery showroom ke liye billing slips nikalna, barcode scan karna aur inventory stock track karna bina kisi monthly subscription ke.</p>
+        <div class="scenario-repos">
+          <strong>Recommended Tools:</strong>
+          <ul>
+            <li><a href="repos/06_web_apps_and_services/opensourcepos" class="repo-link">opensourcepos</a> <span class="mode-pill">Retail POS</span></li>
+            <li><a href="repos/06_web_apps_and_services/Jewellery_Billing_App" class="repo-link">Jewellery_Billing_App</a> <span class="mode-pill">Gold/Silver</span></li>
+            <li><a href="repos/06_web_apps_and_services/invoiceninja" class="repo-link">invoiceninja</a> <span class="mode-pill">GST Bills</span></li>
+            <li><a href="repos/06_web_apps_and_services/InvenTree" class="repo-link">InvenTree</a> <span class="mode-pill">Stock Track</span></li>
+            <li><a href="repos/06_web_apps_and_services/nocodb" class="repo-link">nocodb</a> <span class="mode-pill">Smart Sheet</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scenario 2: Gaming -->
+      <div class="scenario-card">
+        <span class="scenario-tag tag-game">Gaming & Entertainment</span>
+        <h3>🎮 Offline Gaming: 3D, 2D & 50-in-1</h3>
+        <p class="scenario-desc">Bina active internet connection ke phone ya PC par games khelna. Inme 50 mini-games ka single pack, 3D Minecraft clones, aur strategic city builders shamil hain.</p>
+        <div class="scenario-repos">
+          <strong>Recommended Tools:</strong>
+          <ul>
+            <li><a href="repos/01_offline_games/chogan" class="repo-link">chogan</a> <span class="mode-pill">50 Mini-Games in 1</span></li>
+            <li><a href="repos/01_offline_games/luanti" class="repo-link">luanti (Minetest)</a> <span class="mode-pill">3D Voxel Sandbox</span></li>
+            <li><a href="repos/01_offline_games/stk-code" class="repo-link">stk-code (SuperTuxKart)</a> <span class="mode-pill">3D Kart Racing</span></li>
+            <li><a href="repos/01_offline_games/Mindustry" class="repo-link">Mindustry</a> <span class="mode-pill">Factory Strategy</span></li>
+            <li><a href="repos/01_offline_games/Unciv" class="repo-link">Unciv</a> <span class="mode-pill">Civ V 4X Strategy</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scenario 3: AI Tools -->
+      <div class="scenario-card">
+        <span class="scenario-tag tag-ai">Local & Privacy AI</span>
+        <h3>🧠 Offline AI & Media Enhancement</h3>
+        <p class="scenario-desc">Cloud API fees aur privacy leakage ke bina apne computer ke CPU/GPU par directly LLMs chalana, audio transcribe karna, photo se background hatana aur image quality badhana.</p>
+        <div class="scenario-repos">
+          <strong>Recommended Tools:</strong>
+          <ul>
+            <li><a href="repos/02_offline_ai_tools/ollama" class="repo-link">ollama</a> <span class="mode-pill">Local LLM Server</span></li>
+            <li><a href="repos/02_offline_ai_tools/whisper.cpp" class="repo-link">whisper.cpp</a> <span class="mode-pill">Offline Speech-to-Text</span></li>
+            <li><a href="repos/02_offline_ai_tools/Umi-OCR" class="repo-link">Umi-OCR</a> <span class="mode-pill">Batch Image to Text</span></li>
+            <li><a href="repos/02_offline_ai_tools/upscayl" class="repo-link">upscayl</a> <span class="mode-pill">AI 4x Image Upscale</span></li>
+            <li><a href="repos/02_offline_ai_tools/rembg" class="repo-link">rembg</a> <span class="mode-pill">AI Background Cut</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scenario 4: Productivity -->
+      <div class="scenario-card">
+        <span class="scenario-tag tag-shop">Daily Productivity</span>
+        <h3>📑 PDF Work, Notes & Whiteboards</h3>
+        <p class="scenario-desc">PDF files ko bina kisi third-party site par upload kiye merge, compress, protect aur sign karna. Sath me hand-drawn diagrams aur Notion-like notes offline maintain karna.</p>
+        <div class="scenario-repos">
+          <strong>Recommended Tools:</strong>
+          <ul>
+            <li><a href="repos/06_web_apps_and_services/Stirling-PDF" class="repo-link">Stirling-PDF</a> <span class="mode-pill">All-in-One PDF Tool</span></li>
+            <li><a href="repos/06_web_apps_and_services/AppFlowy" class="repo-link">AppFlowy</a> <span class="mode-pill">Notion Alternative</span></li>
+            <li><a href="repos/06_web_apps_and_services/memos" class="repo-link">memos</a> <span class="mode-pill">Quick Daily Notes</span></li>
+            <li><a href="repos/06_web_apps_and_services/excalidraw" class="repo-link">excalidraw</a> <span class="mode-pill">Visual Whiteboard</span></li>
+            <li><a href="repos/06_web_apps_and_services/drawio" class="repo-link">drawio</a> <span class="mode-pill">Architecture Diagrams</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scenario 5: Mobile Phone -->
+      <div class="scenario-card">
+        <span class="scenario-tag tag-mobile">Mobile Phone Utilities</span>
+        <h3>📱 Android Privacy & Ad-Free Life</h3>
+        <p class="scenario-desc">Smartphone me bina ads ke YouTube videos background me sunna, passwords ko encrypted offline vault me rakhna aur pure phone ka file management clean rakhna.</p>
+        <div class="scenario-repos">
+          <strong>Recommended Tools:</strong>
+          <ul>
+            <li><a href="repos/04_android_apps_and_tools/NewPipe" class="repo-link">NewPipe</a> <span class="mode-pill">Ad-free YouTube/Media</span></li>
+            <li><a href="repos/04_android_apps_and_tools/KeePassDX" class="repo-link">KeePassDX</a> <span class="mode-pill">Offline Password Vault</span></li>
+            <li><a href="repos/04_android_apps_and_tools/Aegis" class="repo-link">Aegis</a> <span class="mode-pill">Offline 2FA Auth</span></li>
+            <li><a href="repos/04_android_apps_and_tools/termux-app" class="repo-link">termux-app</a> <span class="mode-pill">Linux on Phone</span></li>
+            <li><a href="repos/04_android_apps_and_tools/MaterialFiles" class="repo-link">MaterialFiles</a> <span class="mode-pill">Material File Manager</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Scenario 6: Hardware & IoT -->
+      <div class="scenario-card">
+        <span class="scenario-tag tag-cad">Hardware & Robotics</span>
+        <h3>🦾 3D Design, Circuits & IoT Setup</h3>
+        <p class="scenario-desc">Mechanical parts 3D design karna, electronic circuit boards (PCB) simulate karna aur apne ghar ki smart lights/appliances ko ESP32/Raspberry Pi se local control karna.</p>
+        <div class="scenario-repos">
+          <strong>Recommended Tools:</strong>
+          <ul>
+            <li><a href="repos/05_robotics_and_automation/FreeCAD" class="repo-link">FreeCAD</a> <span class="mode-pill">3D Mechanical CAD</span></li>
+            <li><a href="repos/05_robotics_and_automation/SimulIDE" class="repo-link">SimulIDE</a> <span class="mode-pill">Live Circuit Simulator</span></li>
+            <li><a href="repos/05_robotics_and_automation/WLED" class="repo-link">WLED</a> <span class="mode-pill">Addressable Smart LEDs</span></li>
+            <li><a href="repos/05_robotics_and_automation/klipper" class="repo-link">klipper</a> <span class="mode-pill">3D Printer Firmware</span></li>
+            <li><a href="repos/05_robotics_and_automation/Tasmota" class="repo-link">Tasmota</a> <span class="mode-pill">Home Automation</span></li>
+          </ul>
+        </div>
+      </div>
+
+    
+      <!-- Scenario 7: Reverse Engineering & Dev Tools -->
+      <div class="scenario-card">
+        <span class="scenario-tag tag-ai">Reverse Engineering & Dev</span>
+        <h3>🔍 Reverse Engineering, Canvas & App Packaging</h3>
+        <p class="scenario-desc">Android APKs aur binaries ko decompile karke code read karna, HTML5 canvas 2D graphics render karna aur Python/Electron projects ko standalone .exe / packages me build karna.</p>
+        <div class="scenario-repos">
+          <strong>Recommended Tools:</strong>
+          <ul>
+            <li><a href="repos/08_reverse_engineering_and_dev_tools/jadx" class="repo-link">jadx</a> <span class="mode-pill">APK to Java Code</span></li>
+            <li><a href="repos/08_reverse_engineering_and_dev_tools/Apktool" class="repo-link">Apktool</a> <span class="mode-pill">Decode APK Resources</span></li>
+            <li><a href="repos/08_reverse_engineering_and_dev_tools/ILSpy" class="repo-link">ILSpy</a> <span class="mode-pill">.NET / C# Decompiler</span></li>
+            <li><a href="repos/08_reverse_engineering_and_dev_tools/pixijs" class="repo-link">pixijs</a> <span class="mode-pill">Fastest 2D Canvas Engine</span></li>
+            <li><a href="repos/08_reverse_engineering_and_dev_tools/pyinstaller" class="repo-link">pyinstaller</a> <span class="mode-pill">Build Python to .EXE</span></li>
+          </ul>
+        </div>
+      </div>
+</div>
+  </section>
+
+  <!-- SECTION 2: PERSONAL RECOMMENDATION TABLE -->
+  <section class="section-card" id="personal-recommendations">
+    <h2>⭐ Personal Recommendation Guide: Main Apne Liye Kis Kaam Me Konsi Repo Use Karu?</h2>
+    <p class="desc">Aapke daily personal, professional aur hobby tasks ke liye kaunsi repository best fit hogi, yahan uska direct action plan diya gaya hai:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Aapka Kaam / Need</th>
+          <th>Top Recommended Repo</th>
+          <th>Folder Path</th>
+          <th>Offline/Online</th>
+          <th>Kaise Madad Karegi?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Shop / Retail Business Billing</strong></td>
+          <td><code>opensourcepos</code> / <code>POS</code></td>
+          <td><code>repos/06_web_apps_and_services/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline (Local Browser)</span></td>
+          <td>Dukaan me items scan karke receipt print karna, daily profit aur stock manage karna.</td>
+        </tr>
+        <tr>
+          <td><strong>Jewellery / Gold Shop Billing</strong></td>
+          <td><code>Jewellery_Billing_App</code></td>
+          <td><code>repos/06_web_apps_and_services/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline</span></td>
+          <td>Gold/Silver rates, making charges aur weight calculate karke customer invoice banana.</td>
+        </tr>
+        <tr>
+          <td><strong>PDF Documents Merge / Sign / Edit</strong></td>
+          <td><code>Stirling-PDF</code></td>
+          <td><code>repos/06_web_apps_and_services/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline</span></td>
+          <td>Private docs ko iLovePDF jaisi sites par bheje bina safe tareeqe se merge, split aur sign karna.</td>
+        </tr>
+        <tr>
+          <td><strong>Free AI Chatbot on PC (No Internet)</strong></td>
+          <td><code>ollama</code> + <code>llama.cpp</code></td>
+          <td><code>repos/02_offline_ai_tools/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline</span></td>
+          <td>Llama 3 ya Mistral models ko bina internet ke private mode me run karke coding aur writing karna.</td>
+        </tr>
+        <tr>
+          <td><strong>Lecture / Meeting Voice to Text</strong></td>
+          <td><code>whisper.cpp</code> / <code>faster-whisper</code></td>
+          <td><code>repos/02_offline_ai_tools/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline</span></td>
+          <td>Kisi bhi lambi audio/recording ko 100% accurate text aur notes me convert karna.</td>
+        </tr>
+        <tr>
+          <td><strong>Scan & Copy Text from Images (OCR)</strong></td>
+          <td><code>Umi-OCR</code></td>
+          <td><code>repos/02_offline_ai_tools/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline</span></td>
+          <td>Screenshots, book photos ya invoices se direct selectable Hindi/English text nikalna.</td>
+        </tr>
+        <tr>
+          <td><strong>Old Photos / Blurry Images Upscale</strong></td>
+          <td><code>upscayl</code> / <code>Real-ESRGAN</code></td>
+          <td><code>repos/02_offline_ai_tools/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline (GPU)</span></td>
+          <td>Low quality photos ko AI neural network se 4K clear high resolution me convert karna.</td>
+        </tr>
+        <tr>
+          <td><strong>Watch YouTube without Ads on Mobile</strong></td>
+          <td><code>NewPipe</code></td>
+          <td><code>repos/04_android_apps_and_tools/</code></td>
+          <td><span class="badge-status badge-net">Internet (Streams)</span></td>
+          <td>Bina login aur bina advertising ke background audio sunna aur video download karna.</td>
+        </tr>
+        <tr>
+          <td><strong>Personal Diary, Wiki & Notes (Notion jaisa)</strong></td>
+          <td><code>AppFlowy</code> / <code>memos</code></td>
+          <td><code>repos/06_web_apps_and_services/</code></td>
+          <td><span class="badge-status badge-offline">Offline First</span></td>
+          <td>Apne saare personal ideas, todo lists aur goals ko cleanly tables aur boards me organize karna.</td>
+        </tr>
+        <tr>
+          <td><strong>Boredom / Travel Time Entertainment</strong></td>
+          <td><code>chogan</code> (50 games) & <code>luanti</code></td>
+          <td><code>repos/01_offline_games/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline</span></td>
+          <td>Train ya offline area me phone/laptop par endless open-world building aur mini-games khelna.</td>
+        </tr>
+        <tr>
+          <td><strong>Safe Password Vault for All Logins</strong></td>
+          <td><code>KeePassDX</code></td>
+          <td><code>repos/04_android_apps_and_tools/</code></td>
+          <td><span class="badge-status badge-offline">100% Offline</span></td>
+          <td>Biometric fingerprint se protect karke saare passwords offline encrypted file me rakhna.</td>
+        </tr>
+        <tr>
+          <td><strong>Smart Home RGB LED Lighting</strong></td>
+          <td><code>WLED</code></td>
+          <td><code>repos/05_robotics_and_automation/</code></td>
+          <td><span class="badge-status badge-lan">Local Wi-Fi</span></td>
+          <td>Room ya desk ke RGB strip lights ko phone se 100+ visual effects ke sath control karna.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SECTION 3: DETAILED SUB-CATEGORY BREAKDOWN -->
+  <section class="section-card" id="sub-categories">
+    <h2>📂 Sub-Category Classification (All 419 Repositories)</h2>
+    <p class="desc">Aapki 413 repositories ko niche unke functional sub-categories me divide kiya gaya hai taaki aapko exact category pta rahe:</p>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      
+      <!-- Subcategory: Business & Billing -->
+      <div style="background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="color: #34d399; margin-bottom: 8px;">🧾 Business Billing, POS, ERP & Inventory Management</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">Retail stores, jewellery shops, e-commerce, warehouses aur micro-businesses ke liye.</p>
+        <p style="font-size: 0.92rem; line-height: 1.8;">
+          <code>opensourcepos</code>, <code>POS</code>, <code>mobo_pos</code>, <code>Jewellery_Billing_App</code>, <code>Jewellery-Shop-ERP</code>, <code>aurum-pos</code>, <code>loupe24k</code>, <code>invoiceninja</code>, <code>simple-invoicing-free-gst-billing-software</code>, <code>InvenTree</code>, <code>Part-DB-server</code>, <code>openboxes</code>, <code>mobo_inventory</code>, <code>classivo-erp</code>, <code>openeducat_erp</code>, <code>QloApps</code> (Hotel booking).
+        </p>
+      </div>
+
+      <!-- Subcategory: Gaming -->
+      <div style="background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="color: #c4b5fd; margin-bottom: 8px;">🎮 Gaming: Voxel, Racing, Strategy, Roguelikes & Mini-Games</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">100% offline entertainment, single-player campaigns, aur moddable game engines.</p>
+        <p style="font-size: 0.92rem; line-height: 1.8;">
+          <strong>Mini-Games:</strong> <code>chogan</code> (50-in-1 games suite), <code>2048</code>, <code>awesome-android-games</code>.<br>
+          <strong>3D Open World & Sandboxes:</strong> <code>luanti</code> (Minetest), <code>freeminer</code>.<br>
+          <strong>Racing & 3D Simulation:</strong> <code>stk-code</code> (SuperTuxKart), <code>pixelwheels</code> (2D retro), <code>OpenTTD</code> (Train transport), <code>OpenRCT2</code> (Amusement park).<br>
+          <strong>Factory & Strategy:</strong> <code>Mindustry</code>, <code>Unciv</code> (Civ V clone).<br>
+          <strong>Survival & Roguelike:</strong> <code>shattered-pixel-dungeon</code>, <code>Cataclysm-DDA</code>.
+        </p>
+      </div>
+
+      <!-- Subcategory: AI & Media -->
+      <div style="background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="color: #fde68a; margin-bottom: 8px;">🧠 Offline AI Inference, Vision, Audio & Creative Media</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">Local LLMs, STT transcription, computer vision, video editing, aur graphic suites.</p>
+        <p style="font-size: 0.92rem; line-height: 1.8;">
+          <strong>Local Language Models (LLM):</strong> <code>ollama</code>, <code>llama.cpp</code>, <code>llamafile</code>, <code>LocalAI</code>, <code>gpt4all</code>.<br>
+          <strong>Audio & Speech Recognition:</strong> <code>whisper.cpp</code>, <code>faster-whisper</code>, <code>vosk-api</code>, <code>sherpa-onnx</code>, <code>piper1-gpl</code> (TTS), <code>silero-vad</code>, <code>openWakeWord</code>.<br>
+          <strong>Computer Vision & OCR:</strong> <code>Umi-OCR</code>, <code>opencv</code>, <code>rembg</code>, <code>lama-cleaner</code>, <code>upscayl</code>, <code>Real-ESRGAN</code>, <code>Waifu2x-Extension-GUI</code>, <code>realcugan-ncnn-vulkan</code>.<br>
+          <strong>Media Editors:</strong> <code>FFmpeg</code>, <code>kdenlive</code>, <code>shotcut</code>, <code>gimp</code>, <code>krita</code>, <code>godot</code>.
+        </p>
+      </div>
+
+      <!-- Subcategory: Android -->
+      <div style="background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="color: #93c5fd; margin-bottom: 8px;">📱 Android Powerhouse, Security & Privacy Tools</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">F-Droid open-source applications, password lockers, aur terminal environments.</p>
+        <p style="font-size: 0.92rem; line-height: 1.8;">
+          <code>NewPipe</code>, <code>Cromite</code> (Adblock browser), <code>KeePassDX</code>, <code>Aegis</code>, <code>termux-app</code>, <code>MaterialFiles</code>, <code>AmazeFileManager</code>, <code>AntennaPod</code>, <code>Gallery</code>, <code>runnerup</code>, <code>Tusky</code>, <code>talk-android</code>.
+        </p>
+      </div>
+
+      <!-- Subcategory: Robotics & Hardware -->
+      <div style="background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="color: #fbcfe8; margin-bottom: 8px;">🦾 Robotics, CAD, Electronics Simulation & IoT</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">3D mechanical modeling, physics simulations, circuit design, aur microcontrollers.</p>
+        <p style="font-size: 0.92rem; line-height: 1.8;">
+          <strong>3D CAD:</strong> <code>FreeCAD</code>, <code>solvespace</code>, <code>openscad</code>, <code>OpenJSCAD.org</code>.<br>
+          <strong>Robotics & Physics:</strong> <code>bullet3</code>, <code>gz-sim</code>, <code>moveit2</code>, <code>ros2</code>, <code>IsaacLab</code>, <code>robotics-toolbox-python</code>.<br>
+          <strong>Electronics & Microcontrollers:</strong> <code>SimulIDE</code>, <code>fritzing-app</code>, <code>LibrePCB</code>, <code>klipper</code>, <code>WLED</code>, <code>Tasmota</code>, <code>esphome</code>, <code>mosquitto</code>, <code>pico-sdk</code>, <code>circuitpython</code>, <code>micropython</code>, <code>zephyr</code>, <code>lvgl</code>, <code>OpenPLC_v3</code>.
+        </p>
+      </div>
+
+      <!-- Subcategory: Web Apps & OS -->
+      <div style="background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="color: #6ee7b7; margin-bottom: 8px;">🌐 Self-Hosted Cloud, Collaboration & Operating Systems</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">Personal cloud storage, real-time whiteboards, note wikis, aur embedded OS kernels.</p>
+        <p style="font-size: 0.92rem; line-height: 1.8;">
+          <strong>Visual Whiteboards & Diagrams:</strong> <code>excalidraw</code>, <code>drawio</code>, <code>tldraw</code>, <code>mermaid</code>.<br>
+          <strong>Databases & Notes:</strong> <code>nocodb</code>, <code>grist-core</code>, <code>AppFlowy</code>, <code>memos</code>, <code>hedgedoc</code>, <code>AFFiNE</code>, <code>Stirling-PDF</code>, <code>directus</code>, <code>budibase</code>, <code>plane</code>.<br>
+          <strong>Operating Systems & Kernels:</strong> <code>DietPi</code>, <code>FreeRTOS-Kernel</code>, <code>RIOT</code>, <code>koreader</code>, <code>u8g2</code>, <code>FBInk</code>, <code>GxEPD2</code>, <code>pdf.js</code>.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: SKIPPED REPOSITORIES EXPLANATION -->
+  <section class="section-card" id="skipped">
+    <h2>🚫 Kon-Kon Si Repositories Download Nahi Ki Gayi Aur Kyu?</h2>
+    <p class="desc">Aapke orders ke hisab se multi-gigabyte heavy files aur binary dumps ko skip kiya gaya taaki aapki disk aur internet bache:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Repository</th>
+          <th>Original Category</th>
+          <th>Kyu Skip Kiya Gaya?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>three.js</strong></td>
+          <td>01_offline_games</td>
+          <td><strong>Size > 500 MB:</strong> Massive 3D web graphics library with thousands of model samples.</td>
+        </tr>
+        <tr>
+          <td><strong>games</strong></td>
+          <td>01_offline_games</td>
+          <td><strong>Size > 500 MB:</strong> Multi-gigabyte raw binary bundle of game assets.</td>
+        </tr>
+        <tr>
+          <td><strong>penpot</strong></td>
+          <td>06_web_apps_and_services</td>
+          <td><strong>Size > 500 MB:</strong> Full enterprise UI/UX design suite (Figma alternative) with massive source files.</td>
+        </tr>
+        <tr>
+          <td><strong>motion</strong></td>
+          <td>06_web_apps_and_services</td>
+          <td><strong>Size > 500 MB:</strong> Heavy animation build packages.</td>
+        </tr>
+        <tr>
+          <td><strong>03_ai_frameworks (Remaining 42)</strong></td>
+          <td>03_ai_frameworks_and_models</td>
+          <td><strong>User Paused:</strong> Aapke kehne par AI frameworks category ko pause kar diya gaya tha taaki lightweight repos pehle finish ho sakein.</td>
+        </tr>
+        <tr>
+          <td><strong>PhotoGlimmer</strong></td>
+          <td>02_offline_ai_tools</td>
+          <td><strong>Upstream Unavailable:</strong> GitHub par original repo delete ya private ho chuka tha.</td>
+        </tr>
+        <tr>
+          <td><strong>moodleapp & Gadgetbridge</strong></td>
+          <td>04_android_apps_and_tools</td>
+          <td><strong>Deep Checkout Lock:</strong> Submodule recursive locks ke kaaran Windows checkout fail ho raha tha.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Universal Open-Source Vault • Clean, Organized & Ready for Your Personal Git Repository</p>
+    <p style="margin-top: 8px;">Explore locally in <code>repos/</code> or read the original ChatGPT chats in <code>New folder/</code></p>
+  </footer>
+
+</div>
+
+</body>
+</html>
