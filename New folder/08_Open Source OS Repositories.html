@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Source OS Repositories</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --user-bg: #2563eb;
+    --assistant-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border: #334155;
+    --link: #38bdf8;
+    --code-bg: #0b1120;
+    --table-header: #334155;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .container {
+    max-width: 900px;
+    width: 100%;
+  }
+  header {
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  header h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.6rem;
+    color: #60a5fa;
+  }
+  .meta {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+  .meta a {
+    color: var(--link);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .meta a:hover { text-decoration: underline; }
+  .chat-turn {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .message {
+    border-radius: 12px;
+    padding: 16px 20px;
+    max-width: 95%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .user-msg {
+    align-self: flex-end;
+    background-color: var(--user-bg);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .assistant-msg {
+    align-self: flex-start;
+    background-color: var(--assistant-bg);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .role-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+  a { color: var(--link); }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+  }
+  th { background: var(--table-header); }
+  tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+  pre, code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88rem;
+  }
+  code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #f472b6;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+  pre code { background: none; padding: 0; color: #e2e8f0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  .nav-back { margin-bottom: 16px; display: inline-block; font-size: 0.9rem; color: var(--link); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="index.html" class="nav-back">← Back to All Chats</a>
+  <header>
+    <h1>Open Source OS Repositories</h1>
+    <div class="meta">
+      <strong>Original Link:</strong> <a href="https://chatgpt.com/share/6b098791-1864-83e8-a362-34158276a400" target="_blank">https://chatgpt.com/share/6b098791-1864-83e8-a362-34158276a400</a><br>
+      <strong>Date:</strong> 2026-11-27 19:07:21 • <strong>Turns:</strong> 1
+    </div>
+  </header>
+  
+  <div class="chat-thread">
+
+    <div class="chat-turn">
+      <div class="message user-msg">
+        <div class="role-label">User</div>
+        <div>Find open source os codes repo...<br>Or any os that runs on Arduino UNO, ESP 32 resburry pi sourse code or Open source  . Like I have to make a project that is making an e book laptop for kids using e ink display and in that is they can run pdf reader videos and little bit of coding and social media.</div>
+      </div>
+
+      <div class="message assistant-msg">
+        <div class="role-label">Assistant</div>
+        <div><p>For your project, I recommend building a <strong>DIY Open-Source E-Book Laptop for Kids</strong> — something between a Kindle, a mini laptop, and a small educational computer.</p><p>One important thing: Arduino UNO, ESP32 and Raspberry Pi have very different capabilities. You can use open-source operating systems and software from all three ecosystems, but they cannot all run the same kind of laptop OS.</p><p><h1>1. Which hardware can run your project?</h1></p><p>  <br>    <br>    <br>      <strong>Arduino UNO</strong><br>      <code>[Not suitable as main computer]</code><br>      - Basic electronics experiments<br>      - Simple buttons and sensors<br>      - Small displays and controls<br>      - Cannot realistically run PDF readers, videos or a desktop OS.<br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>ESP32</strong><br>      <code>[Limited computer]</code><br>      - MicroPython and Arduino applications<br>      - Wi-Fi and Bluetooth<br>      - Simple educational interfaces<br>      - Small e-book reader projects<br>      - Not suitable for normal desktop video and social-media apps.<br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>Raspberry Pi 4 / 5</strong><br>      <code>[Recommended]</code><br>      - Linux operating system<br>      - PDF and EPUB readers<br>      - Web browser<br>      - Python, JavaScript and coding environments<br>      - Video playback on a suitable LCD display<br>      - E-ink display support with compatible hardware.<br>    <br>  </p><p>My recommendation: use Raspberry Pi as the main computer, ESP32 as an optional controller, and Arduino UNO for electronics learning experiments.</p><p><h1>2. Open-source operating systems and firmware repositories</h1></p><p>These are useful projects whose source code you can study, modify and potentially use in your own device.</p><p><h2>A. Raspberry Pi operating systems</h2></p><p>  <br>    <br>    <br>      <strong>1. </strong>Raspberry Pi OS<strong></strong><br>      <code>[Best starting point]</code><br>      Official Linux-based operating system. Suitable for a laptop-like interface, browser, coding and PDF applications.</p><p>      <a href="https://github.com/raspberrypi/linux" target="_blank">Linux kernel source</a> · <a href="https://github.com/raspberrypi" target="_blank">Official repositories</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>2. </strong>DietPi<strong></strong><br>      Lightweight Debian-based OS. Useful if you want to build a low-resource computer.</p><p>      <a href="https://github.com/MichaIng/DietPi" target="_blank">GitHub source code</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>3. </strong>Alpine Linux<strong></strong><br>      Lightweight Linux distribution. Good for experimenting with minimal operating systems.</p><p>      <a href="https://github.com/alpinelinux" target="_blank">GitHub repositories</a><br>    <br>  </p><p><h2>B. ESP32 and Arduino operating systems</h2></p><p>These are mainly embedded operating systems, firmware and development frameworks, not desktop operating systems.</p><p><table><thead><tr><th>Project</th><th>What it does</th><th>Source code</th></tr></thead><tbody><tr><td>FreeRTOS</td><td>Real-time operating system</td><td><a href="https://github.com/FreeRTOS/FreeRTOS-Kernel" target="_blank">GitHub</a></td></tr><tr><td>Zephyr OS</td><td>Embedded operating system</td><td><a href="https://github.com/zephyrproject-rtos/zephyr" target="_blank">GitHub</a></td></tr><tr><td>Apache NuttX</td><td>RTOS with POSIX-like features</td><td><a href="https://github.com/apache/nuttx" target="_blank">GitHub</a></td></tr><tr><td>RIOT OS</td><td>IoT operating system</td><td><a href="https://github.com/RIOT-OS/RIOT" target="_blank">GitHub</a></td></tr><tr><td>MicroPython</td><td>Python on microcontrollers</td><td><a href="https://github.com/micropython/micropython" target="_blank">GitHub</a></td></tr><tr><td>CircuitPython</td><td>Beginner-friendly microcontroller programming</td><td><a href="https://github.com/adafruit/circuitpython" target="_blank">GitHub</a></td></tr><tr><td>ESP-IDF</td><td>Official ESP32 development framework</td><td><a href="https://github.com/espressif/esp-idf" target="_blank">GitHub</a></td></tr></tbody></table><br><strong>My suggestion:</strong> ESP-IDF or MicroPython for an ESP32 controller, and FreeRTOS if you want to learn how an embedded OS works.</p><p><h1>3. Open-source E-ink reader projects</h1></p><p>This is the most interesting category for your proposed laptop.</p><p>  <br>    <br>    <br>      <strong>1. </strong>KOReader<strong></strong><br>      <code>[Highly recommended]</code><br>      - PDF, EPUB, DjVu, HTML and TXT<br>      - Dictionary and reading tools<br>      - E-ink optimized interface<br>      - Runs on Linux and other platforms</p><p>      <a href="https://github.com/koreader/koreader" target="_blank">Complete source code</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>2. </strong>CrossPoint Reader<strong></strong><br>      <code>[Great ESP32 project]</code><br>      Open-source e-reader firmware for ESP32-based e-ink devices. Particularly useful for studying reader interfaces and embedded firmware.</p><p>      <a href="https://github.com/crosspoint-reader/crosspoint-reader" target="_blank">GitHub repository</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>3. Liware Electron</strong><br>      ESP32 e-reader project with a book library, text reading, image gallery, vocabulary and settings.</p><p>      <a href="https://github.com/LiwareTech/LiwareElectron" target="_blank">GitHub repository</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>4. Free-Ink SDK</strong><br>      A hardware-independent SDK for developing e-paper reader firmware. Useful if you want to write your own reader software.</p><p>      <a href="https://github.com/Free-Ink/freeink-sdk" target="_blank">GitHub repository</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>5. FBInk</strong><br>      Linux library and tool for displaying text and images on e-ink screens.</p><p>      <a href="https://github.com/NiLuJe/FBInk" target="_blank">GitHub repository</a><br>    <br>  </p><p>KOReader supports many document formats and is especially relevant to your project. CrossPoint is a useful example of what can be done with ESP32-based e-readers. <Cite refs={["turn568169search3","turn568169search11","turn568169search0","turn568169search9","turn568169search4"]}/></p><p><h1>4. Open-source e-ink display drivers and interface libraries</h1></p><p>These are important because your device needs to communicate with its e-paper display.</p><p><table><thead><tr><th>Repository</th><th>Purpose</th><th>Link</th></tr></thead><tbody><tr><td>GxEPD2</td><td>E-paper display driver</td><td><a href="https://github.com/ZinggJM/GxEPD2" target="_blank">GitHub</a></td></tr><tr><td>LVGL</td><td>Build graphical interfaces</td><td><a href="https://github.com/lvgl/lvgl" target="_blank">GitHub</a></td></tr><tr><td>U8g2</td><td>Fonts and graphics for small displays</td><td><a href="https://github.com/olikraus/u8g2" target="_blank">GitHub</a></td></tr><tr><td>FreeInk SDK</td><td>E-reader firmware development</td><td><a href="https://github.com/Free-Ink/freeink-sdk" target="_blank">GitHub</a></td></tr><tr><td>Waveshare</td><td>Display drivers and examples</td><td><a href="https://github.com/waveshareteam" target="_blank">GitHub</a></td></tr><tr><td>Inkplate</td><td>E-paper Arduino libraries</td><td><a href="https://github.com/SolderedElectronics/Inkplate-Arduino-library" target="_blank">GitHub</a></td></tr></tbody></table><br><h1>5. Open-source software to include in your children's laptop</h1></p><p>You don't need to develop every application yourself. You can integrate existing projects.</p><p>  <br>    <br>    <br>      <strong>PDF Reader – </strong>PDF.js<strong></strong></p><p>      PDF viewer built using JavaScript and HTML5.</p><p>      <a href="https://github.com/mozilla/pdf.js" target="_blank">Source code</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>Visual Coding – </strong>Blockly<strong></strong></p><p>      Children can learn programming by connecting visual coding blocks.</p><p>      <a href="https://github.com/google/blockly" target="_blank">Source code</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>Code Editor – </strong>Monaco Editor<strong></strong></p><p>      Browser-based code editor with syntax highlighting and coding features.</p><p>      <a href="https://github.com/microsoft/monaco-editor" target="_blank">Source code</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>Python IDE – </strong>Thonny<strong></strong></p><p>      Beginner-friendly Python programming environment.</p><p>      <a href="https://github.com/thonny/thonny" target="_blank">Source code</a><br>    <br>  </p><p><h1>6. My proposed design for your e-book laptop</h1></p><p>I would build it as a modular system rather than trying to create an entire operating system from scratch.</p><p>  <title size="xl">Kids E-Book Laptop</title><br>  <code>[Proposed architecture]</code><br>  <br>    <icon name="monitor" size="2xl"/><br>    <strong>E-ink display</strong><br>    <text color="secondary" size="xs">Reading, notes, educational interface</text><br>  <br>  <br>    <icon name="arrow-up-down" color="secondary" size="lg"/><br>  <br>  <br>    <icon name="cpu" size="2xl"/><br>    <strong>Raspberry Pi 4</strong><br>    <text color="secondary" size="xs">Main processor · Linux operating system</text><br>  <br>  <br>    <icon name="arrow-up-down" color="secondary" size="lg"/><br>  <br>  <grid columns={2} gap={2}><br>    <grid-item><br>      <br>        <icon name="book-open" size="xl"/><br>        <strong>PDF / EPUB</strong><br>      <br>    </grid-item><br>    <grid-item><br>      <br>        <icon name="code" size="xl"/><br>        <strong>Coding</strong><br>      <br>    </grid-item><br>    <grid-item><br>      <br>        <icon name="globe" size="xl"/><br>        <strong>Web browser</strong><br>      <br>    </grid-item><br>    <grid-item><br>      <br>        <icon name="graduation-cap" size="xl"/><br>        <strong>Learning apps</strong><br>      <br>    </grid-item><br>  </grid><br>  <br>    <icon name="arrow-up-down" color="secondary" size="lg"/><br>  <br>  <br>    <icon name="battery-charging" size="2xl"/><br>    <strong>Battery + ESP32 controller</strong><br>    <text color="secondary" size="xs">Power management, buttons, sensors and controls</text><br>  </p><p><h2>7. Important design consideration: E-ink and video</h2></p><p>There is one limitation you should consider before buying components.</p><p><table><thead><tr><th>Feature</th><th>E-ink suitability</th></tr></thead><tbody><tr><td>PDF / EPUB reading</td><td>Excellent</td></tr><tr><td>Textbook and notes</td><td>Excellent</td></tr><tr><td>Programming interface</td><td>Good</td></tr><tr><td>Web browsing</td><td>Possible, but slower</td></tr><tr><td>Social networking websites</td><td>Possible, but not ideal</td></tr><tr><td>Video playback</td><td>Poor for normal video</td></tr><tr><td>Animations and gaming</td><td>Poor</td></tr></tbody></table><br><strong>My recommendation:</strong> Consider two display options:</p><p>- E-ink for books, reading, coding text and notes.<br>- A small LCD display for videos and applications that need animation.</p><p>You can even make the LCD optional to reduce cost and power consumption.</p><p><h1>8. What I would build first</h1></p><p>  <title size="lg">Development roadmap</title><br>  <list connector="solid" marker="number" gap={3}><br>    <list-item><br>      <strong>Stage 1 – Hardware prototype</strong></p><p>      Raspberry Pi, e-ink display, keyboard, battery and buttons.<br>    </list-item><br>    <list-item><br>      <strong>Stage 2 – Custom operating environment</strong></p><p>      Raspberry Pi OS Lite or regular Raspberry Pi OS, with a custom launcher.<br>    </list-item><br>    <list-item><br>      <strong>Stage 3 – Educational applications</strong></p><p>      KOReader, PDF.js, Blockly, Python editor and offline learning materials.<br>    </list-item><br>    <list-item><br>      <strong>Stage 4 – Kids dashboard</strong></p><p>      Home screen, books library, coding section, learning progress and parental controls.<br>    </list-item><br>    <list-item><br>      <strong>Stage 5 – Custom hardware</strong></p><p>      Design a compact motherboard, keyboard, casing, battery system and display connections.<br>    </list-item><br>  </list></p><p>---</p><p><h1>9. Let me understand your exact project</h1></p><p>I want to help you choose the right open-source repositories and hardware before you spend money.</p><p>{@body const [board,setBoard] = DIL.useState("Raspberry Pi 4")}<br>{@body const [display,setDisplay] = DIL.useState("E-ink only")}<br>{@body const [size,setSize] = DIL.useState("7.5–10.3 inch")}<br>{@body const [os,setOs] = DIL.useState("Modify an existing Linux OS")}<br>{@body const [budget,setBudget] = DIL.useState("₹3,000–₹5,000")}<br>{@body const [features,setFeatures] = DIL.useState(["PDF / EPUB reader","Offline educational books","Blockly / Python coding","Wi-Fi and web browsing","Parental controls"])}</p><p>  <strong>1. Which main processor would you prefer?</strong><br>  <radio-group direction="col" value={board} onChange={setBoard}><br>    {#each ["Raspberry Pi 4","Raspberry Pi Zero 2 W","Raspberry Pi 5","ESP32-S3","Not decided – recommend one"] as v}<radio value={v}>{v}</radio>{/each}<br>  </radio-group><br>  <br>  <strong>2. Which display do you want?</strong><br>  <radio-group direction="col" value={display} onChange={setDisplay}><br>    {#each ["E-ink only","E-ink + optional LCD","LCD only","Not decided"] as v}<radio value={v}>{v}</radio>{/each}<br>  </radio-group><br>  <br>  <strong>3. Preferred display size?</strong><br>  <radio-group direction="col" value={size} onChange={setSize}><br>    {#each ["4.2–6 inch","7.5–10.3 inch","10.3–13.3 inch","Not decided"] as v}<radio value={v}>{v}</radio>{/each}<br>  </radio-group><br>  <br>  <strong>4. How do you want to create the OS?</strong><br>  <radio-group direction="col" value={os} onChange={setOs}><br>    {#each ["Modify an existing Linux OS","Build a completely new OS","Create a custom launcher on Linux","Combine existing open-source projects"] as v}<radio value={v}>{v}</radio>{/each}<br>  </radio-group><br>  <br>  <strong>5. Approximate hardware budget?</strong><br>  <radio-group direction="col" value={budget} onChange={setBudget}><br>    {#each ["Below ₹3,000","₹3,000–₹5,000","₹5,000–₹8,000","₹8,000–₹15,000","Flexible"] as v}<radio value={v}>{v}</radio>{/each}<br>  </radio-group><br>  <br>  <strong>6. Which features should it have?</strong><br>  <text color="secondary" size="xs">Select all that you want.</text><br>  {#each ["PDF / EPUB reader","Offline educational books","Blockly / Python coding","Wi-Fi and web browsing","Parental controls","Video player","Notes and drawing","Offline educational games","Keyboard and touchpad"] as v}<br>    <checkbox checked={features.includes(v)} onChange={c=>setFeatures(old=>c?[...old,v]:old.filter(x=>x!==v))} lineThrough={false}>{v}</checkbox><br>  {/each}<br>  <button block onClick={()=>GenUI.issueNewTurn("Please design my open-source kids e-book laptop and find suitable GitHub repositories, hardware and software. My choices: Processor: "+board+". Display: "+display+". Size: "+size+". OS approach: "+os+". Budget: "+budget+". Features: "+features.join(", ")+". Include a practical architecture and development plan.")}>Submit project preferences</button></p><p>My main goal would be to help you reuse existing open-source code instead of spending months writing an entire operating system yourself.</p><p>---</p><p>If you want, I can:</p><p>- Design a custom launcher on Raspberry Pi with E-ink and optional LCD<br>- Suggest an open-source modular OS combining Linux and embedded ESP32 controller<br>- Create a development roadmap for building a kids e-book laptop from existing projects</p></div>
+      </div>
+
+      <div class="message assistant-msg">
+        <div class="role-label">Assistant</div>
+        <div><p><h1>2. Open-source operating systems and firmware repositories</h1></p><p>These are useful projects whose source code you can study, modify and potentially use in your own device.</p><p><h2>A. Raspberry Pi operating systems</h2></p><p>  <br>    <br>    <br>      <strong>1. </strong>Raspberry Pi OS<strong></strong><br>      <code>[Best starting point]</code><br>      Official Linux-based operating system. Suitable for a laptop-like interface, browser, coding and PDF applications.</p><p>      <a href="https://github.com/raspberrypi/linux" target="_blank">Linux kernel source</a> · <a href="https://github.com/raspberrypi" target="_blank">Official repositories</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>2. </strong>DietPi<strong></strong><br>      Lightweight Debian-based OS. Useful if you want to build a low-resource computer.</p><p>      <a href="https://github.com/MichaIng/DietPi" target="_blank">GitHub source code</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>3. </strong>Alpine Linux<strong></strong><br>      Lightweight Linux distribution. Good for experimenting with minimal operating systems.</p><p>      <a href="https://github.com/alpinelinux" target="_blank">GitHub repositories</a><br>    <br>  </p><p><h2>B. ESP32 and Arduino operating systems</h2></p><p>These are mainly embedded operating systems, firmware and development frameworks, not desktop operating systems.</p><p><table><thead><tr><th>Project</th><th>What it does</th><th>Source code</th></tr></thead><tbody><tr><td>FreeRTOS</td><td>Real-time operating system</td><td><a href="https://github.com/FreeRTOS/FreeRTOS-Kernel" target="_blank">GitHub</a></td></tr><tr><td>Zephyr OS</td><td>Embedded operating system</td><td><a href="https://github.com/zephyrproject-rtos/zephyr" target="_blank">GitHub</a></td></tr><tr><td>Apache NuttX</td><td>RTOS with POSIX-like features</td><td><a href="https://github.com/apache/nuttx" target="_blank">GitHub</a></td></tr><tr><td>RIOT OS</td><td>IoT operating system</td><td><a href="https://github.com/RIOT-OS/RIOT" target="_blank">GitHub</a></td></tr><tr><td>MicroPython</td><td>Python on microcontrollers</td><td><a href="https://github.com/micropython/micropython" target="_blank">GitHub</a></td></tr><tr><td>CircuitPython</td><td>Beginner-friendly microcontroller programming</td><td><a href="https://github.com/adafruit/circuitpython" target="_blank">GitHub</a></td></tr><tr><td>ESP-IDF</td><td>Official ESP32 development framework</td><td><a href="https://github.com/espressif/esp-idf" target="_blank">GitHub</a></td></tr></tbody></table><br><strong>My suggestion:</strong> ESP-IDF or MicroPython for an ESP32 controller, and FreeRTOS if you want to learn how an embedded OS works.</p><p><h1>3. Open-source E-ink reader projects</h1></p><p>This is the most interesting category for your proposed laptop.</p><p>  <br>    <br>    <br>      <strong>1. </strong>KOReader<strong></strong><br>      <code>[Highly recommended]</code><br>      - PDF, EPUB, DjVu, HTML and TXT<br>      - Dictionary and reading tools<br>      - E-ink optimized interface<br>      - Runs on Linux and other platforms</p><p>      <a href="https://github.com/koreader/koreader" target="_blank">Complete source code</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>2. </strong>CrossPoint Reader<strong></strong><br>      <code>[Great ESP32 project]</code><br>      Open-source e-reader firmware for ESP32-based e-ink devices. Particularly useful for studying reader interfaces and embedded firmware.</p><p>      <a href="https://github.com/crosspoint-reader/crosspoint-reader" target="_blank">GitHub repository</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>3. Liware Electron</strong><br>      ESP32 e-reader project with a book library, text reading, image gallery, vocabulary and settings.</p><p>      <a href="https://github.com/LiwareTech/LiwareElectron" target="_blank">GitHub repository</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>4. Free-Ink SDK</strong><br>      A hardware-independent SDK for developing e-paper reader firmware. Useful if you want to write your own reader software.</p><p>      <a href="https://github.com/Free-Ink/freeink-sdk" target="_blank">GitHub repository</a><br>    <br>  <br>  <br>  <br>    <br>    <br>      <strong>5. FBInk</strong><br>      Linux library and tool for displaying text and images on e-ink screens.</p><p>      <a href="https://github.com/NiLuJe/FBInk" target="_blank">GitHub repository</a><br>    <br>  </p><p>KOReader supports many document formats and is especially relevant to your project. CrossPoint is a useful example of what can be done with ESP32-based e-readers. <Cite refs={["turn568169search3","turn568169search11","turn568169search0","turn568169search9","turn568169search4"]}/></p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

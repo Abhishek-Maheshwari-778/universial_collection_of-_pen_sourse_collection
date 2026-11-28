@@ -1,6 +1,7 @@
 # Ignore downloaded repositories and tools
 repos/
 tools/
+*_files/
 
 # Temporary / OS files
 *.zip
